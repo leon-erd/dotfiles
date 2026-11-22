@@ -2,7 +2,8 @@
 
 nixpkgs hat die `kdePackages` nur für Linux, Homebrew hat keine Casks dafür (`dolphin` ist
 der GameCube-Emulator). Installiert wird deshalb von Hand; `kdeAppsMacos` verwaltet nur die
-Konfiguration (rc-Dateien, Layan, Tela, ZIP-Kontextmenü).
+Konfiguration (rc-Dateien, Layan, Tela, Kontextmenü „Compress to ZIP“ und
+„Open with macOS App…“).
 
 ## Okular
 
@@ -34,3 +35,6 @@ Stolperstellen:
   `QGraphicsView` nur einmal, bevor das Farbschema gesetzt ist. Fix: in
   `KItemListContainer` bei `QEvent::PaletteChange` des Viewports die Palette per
   `setStyleOption()` an die View weiterreichen.
+- **Öffnen mit:** KService kennt keine macOS-Apps, Dolphins Dialog bleibt leer. Doppelklick
+  öffnet über LaunchServices (macOS-Standard-App). Ersatz: Service-Menü mit AppleScript
+  `choose application`; Standard-Apps setzt es per `duti`.

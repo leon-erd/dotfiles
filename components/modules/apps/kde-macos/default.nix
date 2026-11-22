@@ -27,11 +27,22 @@
       # Compresses the selected files/folders (all from one directory) into a zip next to them
       compressZip = pkgs.writeShellScript "compress-zip" ''
         cd "$(dirname "$1")" || exit 1
-        if [ $# -eq 1 ]; then name="$(basename "$1")"; else name="Archiv"; fi
+        if [ $# -eq 1 ]; then name="$(basename "$1")"; else name="Archive"; fi
         out="$name.zip"
         i=2
         while [ -e "$out" ]; do out="$name $i.zip"; i=$((i + 1)); done
         ${lib.getExe pkgs.zip} -r -y -q -X "$out" "''${@##*/}" -x "*.DS_Store"
+      '';
+
+      # KService knows no macOS apps, so Dolphin's own "Open With" list is empty. Opens the
+      # files with an app from the macOS app picker and optionally makes it the macOS default
+      # for their extensions (Dolphin opens files with the macOS default).
+      openWithMacos = pkgs.writeShellScript "open-with-macos" ''
+        app=$(/usr/bin/osascript -e 'POSIX path of (choose application as alias)') || exit
+        /usr/bin/open -a "$app" "$@"
+        /usr/bin/osascript -e 'display dialog "Always open these file types with this app?" buttons {"No", "Always"}' | grep -q Always || exit
+        id=$(/usr/bin/plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")
+        for f in "$@"; do ${lib.getExe pkgs.duti} -s "$id" ".''${f##*.}" all; done
       '';
     in
     {
@@ -48,9 +59,23 @@
             Actions=compressZip;
 
             [Desktop Action compressZip]
-            Name=Als ZIP komprimieren
+            Name=Compress to ZIP
             Icon=archive-insert
             Exec=${compressZip} %F
+          '';
+        };
+        "${appSupport}/kio/servicemenus/open-with-macos.desktop" = {
+          executable = true;
+          text = ''
+            [Desktop Entry]
+            Type=Service
+            MimeType=application/octet-stream;
+            Actions=openWithMacos;
+
+            [Desktop Action openWithMacos]
+            Name=Open with macOS App…
+            Icon=document-open
+            Exec=${openWithMacos} %F
           '';
         };
       };
