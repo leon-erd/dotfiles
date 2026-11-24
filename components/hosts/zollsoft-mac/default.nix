@@ -27,6 +27,7 @@ in
 
             # base
             darwin.macosSettings
+            darwin.homebrew
             system.settings
 
             # shell
