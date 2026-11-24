@@ -76,6 +76,7 @@
           "postman"
           "rustdesk"
           "scroll-reverser"
+          "signal"
           "teamviewer"
           "telegram-desktop"
           "temurin@21"
