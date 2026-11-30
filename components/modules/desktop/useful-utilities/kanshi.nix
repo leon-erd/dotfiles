@@ -67,8 +67,12 @@
         };
       };
 
-      wayland.windowManager.hyprland.settings = {
-        bind = [ "$mainMod + SHIFT, P, exec, pkill -HUP kanshi" ];
-      };
+      myHyprland.binds = [
+        {
+          key = "SUPER + SHIFT + P";
+          dsp = "exec_cmd";
+          arg = "pkill -HUP kanshi";
+        }
+      ];
     };
 }

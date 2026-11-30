@@ -38,12 +38,21 @@
         };
       };
 
-      wayland.windowManager.hyprland.settings = {
-        bindr = [ "$mainMod, $mainMod_L, exec, pkill --exact tofi-drun || tofi-drun --drun-launch=true" ];
-        exec-once = [ "rm ~/.cache/tofi-drun" ];
-        layerrule = [
-          "match:namespace launcher, blur on, animation slide"
-        ];
-      };
+      myHyprland.binds = [
+        {
+          key = "Super_L";
+          dsp = "exec_cmd";
+          arg = "pkill --exact tofi-drun || tofi-drun --drun-launch=true";
+          flags.release = true;
+        }
+      ];
+      myHyprland.autostart = [ "rm ~/.cache/tofi-drun" ];
+      wayland.windowManager.hyprland.settings.layer_rule = [
+        {
+          match.namespace = "launcher";
+          blur = true;
+          animation = "slide";
+        }
+      ];
     };
 }

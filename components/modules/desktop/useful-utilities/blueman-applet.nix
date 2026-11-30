@@ -7,7 +7,7 @@
     {
       services.blueman-applet.enable = true;
 
-      wayland.windowManager.hyprland.settings.exec-once = [
+      myHyprland.autostart = [
         "sleep 10 && systemctl --user restart blueman-applet.service"
       ];
     };

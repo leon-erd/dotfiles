@@ -9,14 +9,28 @@
         pkgs.swaynotificationcenter
       ];
 
-      wayland.windowManager.hyprland.settings = {
-        bind = [ "$mainMod, N, exec, swaync-client -t -sw" ];
-        exec-once = [ "swaync" ];
-        layerrule = [
-          "match:namespace swaync-control-center, blur on, ignore_alpha, animation popin 90%"
-          "match:namespace swaync-notification-window, blur on, ignore_alpha, animation popin"
-        ];
-      };
+      myHyprland.binds = [
+        {
+          key = "SUPER + N";
+          dsp = "exec_cmd";
+          arg = "swaync-client -t -sw";
+        }
+      ];
+      myHyprland.autostart = [ "swaync" ];
+      wayland.windowManager.hyprland.settings.layer_rule = [
+        {
+          match.namespace = "swaync-control-center";
+          blur = true;
+          ignore_alpha = 0;
+          animation = "popin 90%";
+        }
+        {
+          match.namespace = "swaync-notification-window";
+          blur = true;
+          ignore_alpha = 0;
+          animation = "popin";
+        }
+      ];
 
       xdg.configFile."swaync" = {
         source = ./configs;
