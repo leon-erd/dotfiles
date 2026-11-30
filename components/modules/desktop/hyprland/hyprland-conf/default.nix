@@ -13,6 +13,7 @@
         hyprlandLayouts
         hyprlandMisc
         hyprlandMonitors
+        hyprlandOptions
         hyprlandScratchpads
         hyprlandWindowrules
         hyprlandWorkspacerules
