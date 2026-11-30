@@ -178,67 +178,201 @@
       # Don't start in other sessions (e.g. KDE) that also reach the wayland target
       systemd.user.services.caelestia.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
 
-      wayland.windowManager.hyprland.settings = {
-        bindr = [
-          "$mainMod, $mainMod_L, exec, caelestia shell drawers toggle launcher"
-          "$mainMod, L, exec, caelestia shell lock lock"
-        ];
-
-        bind = [
-          "$mainMod, N, exec, caelestia shell drawers toggle sidebar"
-          "$mainMod, D, exec, caelestia shell drawers toggle dashboard"
-          ", Print, exec, caelestia screenshot --region --freeze"
-          "CTRL + ALT, S, exec, ${pkgs.wl-clipboard}/bin/wl-paste | ${lib.getExe pkgs.swappy} -f -"
-          # https://github.com/caelestia-dots/shell/issues/390
-          "CTRL + ALT, B, exec, caelestia shell -k; QT_QPA_PLATFORMTHEME=gtk3 caelestia shell -d"
-          "CTRL + ALT, W, exec, ${
+      myHyprland.binds = [
+        {
+          key = "Super_L";
+          dsp = "exec_cmd";
+          arg = "caelestia shell drawers toggle launcher";
+          flags.release = true;
+        }
+        {
+          key = "SUPER + L";
+          dsp = "exec_cmd";
+          arg = "caelestia shell lock lock";
+          flags.release = true;
+        }
+        {
+          key = "SUPER + N";
+          dsp = "exec_cmd";
+          arg = "caelestia shell drawers toggle sidebar";
+        }
+        {
+          key = "SUPER + D";
+          dsp = "exec_cmd";
+          arg = "caelestia shell drawers toggle dashboard";
+        }
+        {
+          key = "Print";
+          dsp = "exec_cmd";
+          arg = "caelestia screenshot --region --freeze";
+        }
+        {
+          key = "CTRL + ALT + S";
+          dsp = "exec_cmd";
+          arg = "${pkgs.wl-clipboard}/bin/wl-paste | ${lib.getExe pkgs.swappy} -f -";
+        }
+        # https://github.com/caelestia-dots/shell/issues/390
+        {
+          key = "CTRL + ALT + B";
+          dsp = "exec_cmd";
+          arg = "caelestia shell -k; QT_QPA_PLATFORMTHEME=gtk3 caelestia shell -d";
+        }
+        {
+          key = "CTRL + ALT + W";
+          dsp = "exec_cmd";
+          arg = "${
             lib.getExe self.packages.${system}.selectWallpaperImage
           } ${config.myUserConfig.wallpaperFolder} && ${
             lib.getExe self.packages.${system}.updateWallpaperCaelestia
-          } --fallback ${../../../../wallpaper/fallback.jpg}"
-        ];
+          } --fallback ${../../../../wallpaper/fallback.jpg}";
+        }
 
         # Media controls
-        bindl = [
-          ", XF86AudioPlay, global, caelestia:mediaToggle"
-          ", XF86AudioStop, global, caelestia:mediaStop"
-          ", XF86AudioPrev, global, caelestia:mediaPrev"
-          ", XF86AudioNext, global, caelestia:mediaNext"
-          "CTRL, left, global, caelestia:mediaPrev"
-          "CTRL, right, global, caelestia:mediaNext"
-        ];
+        {
+          key = "XF86AudioPlay";
+          dsp = "global";
+          arg = "caelestia:mediaToggle";
+          flags.locked = true;
+        }
+        {
+          key = "XF86AudioStop";
+          dsp = "global";
+          arg = "caelestia:mediaStop";
+          flags.locked = true;
+        }
+        {
+          key = "XF86AudioPrev";
+          dsp = "global";
+          arg = "caelestia:mediaPrev";
+          flags.locked = true;
+        }
+        {
+          key = "XF86AudioNext";
+          dsp = "global";
+          arg = "caelestia:mediaNext";
+          flags.locked = true;
+        }
+        {
+          key = "CTRL + left";
+          dsp = "global";
+          arg = "caelestia:mediaPrev";
+          flags.locked = true;
+        }
+        {
+          key = "CTRL + right";
+          dsp = "global";
+          arg = "caelestia:mediaNext";
+          flags.locked = true;
+        }
 
-        bindle = [
-          # Audio controls
-          ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-          ", XF86AudioRaiseVolume, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 0.05+"
-          ", XF86AudioLowerVolume, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"
-          "SHIFT, XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-          "SHIFT, XF86AudioRaiseVolume, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0; wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ 0.05+"
-          "SHIFT, XF86AudioLowerVolume, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0; wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.05-"
-          # Brightness controls
-          ", XF86MonBrightnessUp, global, caelestia:brightnessUp"
-          ", XF86MonBrightnessDown, global, caelestia:brightnessDown"
-        ];
+        # Audio controls
+        {
+          key = "XF86AudioMute";
+          dsp = "exec_cmd";
+          arg = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+          flags = {
+            locked = true;
+            repeating = true;
+          };
+        }
+        {
+          key = "XF86AudioRaiseVolume";
+          dsp = "exec_cmd";
+          arg = "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 0.05+";
+          flags = {
+            locked = true;
+            repeating = true;
+          };
+        }
+        {
+          key = "XF86AudioLowerVolume";
+          dsp = "exec_cmd";
+          arg = "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-";
+          flags = {
+            locked = true;
+            repeating = true;
+          };
+        }
+        {
+          key = "SHIFT + XF86AudioMute";
+          dsp = "exec_cmd";
+          arg = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+          flags = {
+            locked = true;
+            repeating = true;
+          };
+        }
+        {
+          key = "SHIFT + XF86AudioRaiseVolume";
+          dsp = "exec_cmd";
+          arg = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0; wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ 0.05+";
+          flags = {
+            locked = true;
+            repeating = true;
+          };
+        }
+        {
+          key = "SHIFT + XF86AudioLowerVolume";
+          dsp = "exec_cmd";
+          arg = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0; wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.05-";
+          flags = {
+            locked = true;
+            repeating = true;
+          };
+        }
 
-        layerrule = [
-          "match:namespace caelestia-.*, blur on, blur_popups on, ignore_alpha 0.1"
-          "match:namespace qs-.*, blur on"
+        # Brightness controls
+        {
+          key = "XF86MonBrightnessUp";
+          dsp = "global";
+          arg = "caelestia:brightnessUp";
+          flags = {
+            locked = true;
+            repeating = true;
+          };
+        }
+        {
+          key = "XF86MonBrightnessDown";
+          dsp = "global";
+          arg = "caelestia:brightnessDown";
+          flags = {
+            locked = true;
+            repeating = true;
+          };
+        }
+      ];
+
+      wayland.windowManager.hyprland.settings = {
+        layer_rule = [
+          {
+            match.namespace = "caelestia-.*";
+            blur = true;
+            blur_popups = true;
+            ignore_alpha = 0.1;
+          }
+          {
+            match.namespace = "qs-.*";
+            blur = true;
+          }
         ];
 
         permission = [
-          "${
-            lib.escapeRegex (
+          {
+            binary = lib.escapeRegex (
               lib.getExe' (lib.findFirst (p: (p.pname or null) == "quickshell")
                 (throw "quickshell not found in caelestia-shell buildInputs")
                 config.programs.caelestia.package.buildInputs
               ) ".quickshell-wrapped"
-            )
-          }, screencopy, allow"
+            );
+            type = "screencopy";
+            mode = "allow";
+          }
         ];
 
-        general.gaps_out = lib.mkForce 10;
-        decoration.rounding = lib.mkForce 10;
+        config = {
+          general.gaps_out = lib.mkForce 10;
+          decoration.rounding = lib.mkForce 10;
+        };
       };
     };
 }

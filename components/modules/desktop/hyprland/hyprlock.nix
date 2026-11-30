@@ -88,11 +88,20 @@
         };
       };
 
-      wayland.windowManager.hyprland.settings = {
-        bindr = [ "$mainMod, L, exec, hyprlock --immediate" ];
-        permission = [
-          "${lib.escapeRegex (lib.getExe config.programs.hyprlock.package)}, screencopy, allow"
-        ];
-      };
+      myHyprland.binds = [
+        {
+          key = "SUPER + L";
+          dsp = "exec_cmd";
+          arg = "hyprlock --immediate";
+          flags.release = true;
+        }
+      ];
+      wayland.windowManager.hyprland.settings.permission = [
+        {
+          binary = lib.escapeRegex (lib.getExe config.programs.hyprlock.package);
+          type = "screencopy";
+          mode = "allow";
+        }
+      ];
     };
 }
