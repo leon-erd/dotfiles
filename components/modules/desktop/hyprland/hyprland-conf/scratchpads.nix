@@ -4,22 +4,71 @@
   flake.modules.homeManager.hyprlandScratchpads =
     { lib, pkgs, ... }:
 
+    let
+      wezterm = lib.getExe pkgs.wezterm;
+    in
     {
+      myHyprland.onCreatedEmpty = {
+        "special:btop" = {
+          cmd = "${wezterm} -e btop";
+          rules.fullscreen = true;
+        };
+        "special:htop" = {
+          cmd = "${wezterm} -e htop";
+          rules = {
+            float = true;
+            size = "100% 35%";
+            move = "0% 65%";
+          };
+        };
+        "special:spotify" = {
+          cmd = "spotify";
+          rules.fullscreen = true;
+        };
+        "special:terminal" = {
+          cmd = wezterm;
+          rules.fullscreen = true;
+        };
+      };
+
+      myHyprland.binds = [
+        {
+          key = "SUPER + B";
+          dsp = "workspace.toggle_special";
+          arg = "btop";
+        }
+        {
+          key = "SUPER + H";
+          dsp = "workspace.toggle_special";
+          arg = "htop";
+        }
+        {
+          key = "SUPER + S";
+          dsp = "workspace.toggle_special";
+          arg = "spotify";
+        }
+        {
+          key = "SUPER + T";
+          dsp = "workspace.toggle_special";
+          arg = "terminal";
+        }
+      ];
+
       wayland.windowManager.hyprland.settings = {
-        workspace = [
-          "special:btop, on-created-empty:[fullscreen] ${lib.getExe pkgs.wezterm} -e btop"
-          "special:htop, border:false, on-created-empty:[float; size 100% 35%; move 0% 65%] ${lib.getExe pkgs.wezterm} -e htop"
-          "special:spotify, on-created-empty:[fullscreen] spotify"
-          "special:terminal, on-created-empty:[fullscreen] ${lib.getExe pkgs.wezterm}"
-        ];
-        bind = [
-          "$mainMod, B, togglespecialworkspace, btop"
-          "$mainMod, H, togglespecialworkspace, htop"
-          "$mainMod, S, togglespecialworkspace, spotify"
-          "$mainMod, T, togglespecialworkspace, terminal"
+        workspace_rule = [
+          {
+            workspace = "special:htop";
+            no_border = true;
+          }
         ];
         animation = [
-          "specialWorkspace, 1, 5, default, slidefadevert"
+          {
+            leaf = "specialWorkspace";
+            enabled = true;
+            speed = 5;
+            bezier = "default";
+            style = "slidefadevert";
+          }
         ];
       };
     };

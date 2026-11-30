@@ -5,11 +5,9 @@
     { ... }:
 
     {
-      wayland.windowManager.hyprland.settings = {
-        workspace = [
-          "2, on-created-empty:dolphin"
-          "5, on-created-empty:firefox"
-        ];
+      myHyprland.onCreatedEmpty = {
+        "2".cmd = "dolphin";
+        "5".cmd = "firefox";
       };
     };
 }
