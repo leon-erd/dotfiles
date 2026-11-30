@@ -26,7 +26,7 @@
         default = { };
         example = {
           float = true;
-          size = "60% 60%";
+          size = "monitor_w*0.6 monitor_h*0.6";
         };
         description = "Window rules applied to the spawned window (exec_cmd only), see https://wiki.hypr.land/configuring/core/rules/window-rules/";
       };

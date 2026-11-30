@@ -19,7 +19,7 @@
           arg = "${lib.getExe pkgs.wezterm} -e ${pkgs.cliphist}/bin/cliphist-fzf && ${lib.getExe pkgs.wtype} -M ctrl v -m ctrl";
           rules = {
             float = true;
-            size = "60% 60%";
+            size = "monitor_w*0.6 monitor_h*0.6";
             center = true;
             animation = "slide";
             dim_around = true;

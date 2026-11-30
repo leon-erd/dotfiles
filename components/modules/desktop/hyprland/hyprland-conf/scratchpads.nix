@@ -17,8 +17,8 @@
           cmd = "${wezterm} -e htop";
           rules = {
             float = true;
-            size = "100% 35%";
-            move = "0% 65%";
+            size = "monitor_w monitor_h*0.35";
+            move = "0 monitor_h*0.65";
           };
         };
         "special:spotify" = {

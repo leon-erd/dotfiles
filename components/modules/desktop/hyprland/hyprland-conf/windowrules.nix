@@ -77,7 +77,7 @@
           suppress_event = "fullscreen";
           float = true;
           move = "0 0";
-          size = "100% 100%";
+          size = "monitor_w monitor_h";
         }
       ];
     };
