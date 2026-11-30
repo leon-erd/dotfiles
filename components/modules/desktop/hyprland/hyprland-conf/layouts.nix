@@ -5,9 +5,9 @@
     { ... }:
 
     {
-      wayland.windowManager.hyprland.settings = {
+      wayland.windowManager.hyprland.settings.config = {
         dwindle = {
-          # See https://wiki.hyprland.org/Configuring/Dwindle-Layout/ for more
+          # See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
           preserve_split = true; # you probably want this
           force_split = 2;
         };

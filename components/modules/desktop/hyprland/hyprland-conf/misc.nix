@@ -5,7 +5,7 @@
     { ... }:
 
     {
-      wayland.windowManager.hyprland.settings = {
+      wayland.windowManager.hyprland.settings.config = {
         general = {
           snap.enabled = true;
           resize_on_border = true;
@@ -16,7 +16,7 @@
           animate_mouse_windowdragging = true;
           focus_on_activate = true;
           force_default_wallpaper = 0;
-          initial_workspace_tracking = false;
+          initial_workspace_tracking = 0;
           mouse_move_enables_dpms = true;
           vrr = 3;
         };

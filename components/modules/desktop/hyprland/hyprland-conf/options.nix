@@ -28,7 +28,7 @@
           float = true;
           size = "60% 60%";
         };
-        description = "Window rules applied to the spawned window (exec_cmd only), see https://wiki.hypr.land/Configuring/Core/Rules/Window-Rules/";
+        description = "Window rules applied to the spawned window (exec_cmd only), see https://wiki.hypr.land/configuring/core/rules/window-rules/";
       };
 
       # arguments of exec_cmd and the other dispatchers, rules only when set
@@ -45,7 +45,7 @@
           dsp = mkOption {
             type = str;
             example = "window.move";
-            description = "Dispatcher below hl.dsp, see https://wiki.hypr.land/Configuring/Core/Dispatchers/";
+            description = "Dispatcher below hl.dsp, see https://wiki.hypr.land/configuring/core/dispatchers/";
           };
           arg = mkOption {
             type = nullOr anything;
@@ -61,7 +61,7 @@
             example = {
               locked = true;
             };
-            description = "Bind flags, see https://wiki.hypr.land/Configuring/Core/Binds/Flags/";
+            description = "Bind flags, see https://wiki.hypr.land/configuring/core/binds/flags/";
           };
           inherit rules;
         };

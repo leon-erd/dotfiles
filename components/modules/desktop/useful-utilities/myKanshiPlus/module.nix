@@ -63,7 +63,7 @@
             type = nullOr int;
             default = null;
             example = 2;
-            description = "see https://wiki.hyprland.org/Configuring/Monitors/#rotating";
+            description = "see https://wiki.hypr.land/configuring/core/monitors/positioning/#rotation";
           };
         };
       };
