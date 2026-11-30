@@ -25,15 +25,26 @@
         style = ./style.css;
       };
 
-      wayland.windowManager.hyprland.settings = {
-        bind = [
-          "CTRL + ALT, B, exec, ${./launch_waybar.sh}"
-          "CTRL + ALT, W, exec, ${./launch_waybar.sh}"
-        ];
-        exec-once = [ "sleep 2 && ${./launch_waybar.sh}" ];
-        layerrule = [
-          "match:namespace waybar, blur on, blur_popups on, ignore_alpha 0.1"
-        ];
-      };
+      myHyprland.binds = [
+        {
+          key = "CTRL + ALT + B";
+          dsp = "exec_cmd";
+          arg = "${./launch_waybar.sh}";
+        }
+        {
+          key = "CTRL + ALT + W";
+          dsp = "exec_cmd";
+          arg = "${./launch_waybar.sh}";
+        }
+      ];
+      myHyprland.autostart = [ "sleep 2 && ${./launch_waybar.sh}" ];
+      wayland.windowManager.hyprland.settings.layer_rule = [
+        {
+          match.namespace = "waybar";
+          blur = true;
+          blur_popups = true;
+          ignore_alpha = 0.1;
+        }
+      ];
     };
 }

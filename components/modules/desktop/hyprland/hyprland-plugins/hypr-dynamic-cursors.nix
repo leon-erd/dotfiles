@@ -13,11 +13,15 @@
           hypr-dynamic-cursors
         ];
         settings = {
-          plugin.dynamic-cursors = {
+          config.plugin.dynamic_cursors = {
             mode = "tilt";
           };
           permission = [
-            "${lib.escapeRegex "${hypr-dynamic-cursors}/lib/libhypr-dynamic-cursors.so"}, plugin, allow"
+            {
+              binary = lib.escapeRegex "${hypr-dynamic-cursors}/lib/libhypr-dynamic-cursors.so";
+              type = "plugin";
+              mode = "allow";
+            }
           ];
         };
       };

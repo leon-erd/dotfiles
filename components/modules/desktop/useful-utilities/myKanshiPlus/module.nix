@@ -17,6 +17,7 @@
 
       cfg = config.programs.myKanshiPlus;
       inherit (lib.types)
+        anything
         attrsOf
         enum
         float
@@ -63,7 +64,7 @@
             type = nullOr int;
             default = null;
             example = 2;
-            description = "see https://wiki.hyprland.org/Configuring/Monitors/#rotating";
+            description = "see https://wiki.hypr.land/configuring/core/monitors/positioning/#rotation";
           };
         };
       };
@@ -83,13 +84,19 @@
             description = "Attribute set of monitor configurations. The keys are the monitor descriptions and the values are attribute sets of the monitor configuration.";
           };
           workspaces = mkOption {
-            type = attrsOf str;
+            type = attrsOf (attrsOf anything);
             default = { };
             example = {
-              "5" = "monitor:desc:Acer Technologies CB271HU T85EE0018511, default:true, on-created-empty:firefox";
-              "name:test" = "rounding:false, border:false";
+              "5" = {
+                monitor = "desc:Acer Technologies CB271HU T85EE0018511";
+                default = true;
+              };
+              "name:test" = {
+                no_rounding = true;
+                no_border = true;
+              };
             };
-            description = "Attribute set of workspace configurations. The keys are the workspace identifiers and the values are one (or more) rule(s) to apply to the workspace.";
+            description = "Attribute set of workspace configurations. The keys are the workspace identifiers and the values are the workspace rules to apply to the workspace, see https://wiki.hypr.land/configuring/core/rules/workspace-rules/";
           };
         };
       };
@@ -128,16 +135,15 @@
           };
         };
 
-        wayland.windowManager.hyprland.settings = {
-          source = [
-            "./monitors.conf"
-            "./workspaces.conf"
-          ];
-        };
+        wayland.windowManager.hyprland.extraConfig = ''
+          require("monitors")
+          require("workspaces")
+        '';
 
+        # require() fails for missing files
         home.activation.myKanshiPlus = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          run [ -f ~/.config/hypr/monitors.conf ] || touch ~/.config/hypr/monitors.conf
-          run [ -f ~/.config/hypr/workspaces.conf ] || touch ~/.config/hypr/workspaces.conf
+          run [ -f ~/.config/hypr/monitors.lua ] || touch ~/.config/hypr/monitors.lua
+          run [ -f ~/.config/hypr/workspaces.lua ] || touch ~/.config/hypr/workspaces.lua
         '';
       };
 

@@ -10,17 +10,23 @@
         wlr-randr
       ];
 
-      wayland.windowManager.hyprland.settings = {
-        source = [
-          "./monitors.conf"
-          "./workspaces.conf"
-        ];
-        bind = [ "$mainMod, P, exec, nwg-displays" ];
-      };
+      myHyprland.binds = [
+        {
+          key = "SUPER + P";
+          dsp = "exec_cmd";
+          arg = "nwg-displays";
+        }
+      ];
 
+      wayland.windowManager.hyprland.extraConfig = ''
+        require("monitors")
+        require("workspaces")
+      '';
+
+      # require() fails for missing files
       home.activation.myNwgDisplay = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run [ -f ~/.config/hypr/monitors.conf ] || touch ~/.config/hypr/monitors.conf
-        run [ -f ~/.config/hypr/workspaces.conf ] || touch ~/.config/hypr/workspaces.conf
+        run [ -f ~/.config/hypr/monitors.lua ] || touch ~/.config/hypr/monitors.lua
+        run [ -f ~/.config/hypr/workspaces.lua ] || touch ~/.config/hypr/workspaces.lua
       '';
     };
 }

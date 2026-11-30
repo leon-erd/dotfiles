@@ -102,22 +102,39 @@
         };
       };
 
+      myHyprland.binds = [
+        {
+          key = "SUPER + L";
+          dsp = "exec_cmd";
+          arg = "${./hyprlock.sh}";
+          flags.release = true;
+        }
+      ];
       wayland.windowManager.hyprland.settings = {
-        bindr = [ "$mainMod, L, exec, ${./hyprlock.sh}" ];
-        workspace = [
-          "name:hyprlock, monitor:eDP-1"
-          "name:hyprlock, decorate:false"
-          "name:hyprlock, border:false"
-          "name:hyprlock, shadow:false"
-          "special:hyprlock, monitor:eDP-1"
-          "special:hyprlock, decorate:false"
-          "special:hyprlock, border:false"
-          "special:hyprlock, shadow:false"
+        workspace_rule = [
+          {
+            workspace = "name:hyprlock";
+            monitor = "eDP-1";
+            decorate = false;
+            no_border = true;
+            no_shadow = true;
+          }
+          {
+            workspace = "special:hyprlock";
+            monitor = "eDP-1";
+            decorate = false;
+            no_border = true;
+            no_shadow = true;
+          }
         ];
         permission = [
-          "${lib.escapeRegex (lib.getExe config.programs.hyprlock.package)}, screencopy, allow"
+          {
+            binary = lib.escapeRegex (lib.getExe config.programs.hyprlock.package);
+            type = "screencopy";
+            mode = "allow";
+          }
         ];
-        misc.session_lock_xray = true;
+        config.misc.session_lock_xray = true;
       };
 
       home.packages = with pkgs; [

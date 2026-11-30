@@ -6,20 +6,22 @@
 
     {
       home.packages = [ pkgs.swww ];
-      wayland.windowManager.hyprland.settings = {
-        bind = [
-          "CTRL + ALT, W, exec, ${
+      myHyprland.binds = [
+        {
+          key = "CTRL + ALT + W";
+          dsp = "exec_cmd";
+          arg = "${
             self.packages.${pkgs.stdenv.hostPlatform.system}.selectWallpaperImage
           } ${config.myUserConfig.wallpaperFolder} && ${
             self.packages.${pkgs.stdenv.hostPlatform.system}.updateWallpaperSwww
-          } --fallback ${../../../wallpaper/fallback.jpg}"
-        ];
-        exec-once = [
-          "sleep 1 && swww-daemon"
-          "sleep 2 && ${
-            self.packages.${pkgs.stdenv.hostPlatform.system}.updateWallpaperSwww
-          } --fallback ${../../../wallpaper/fallback.jpg}"
-        ];
-      };
+          } --fallback ${../../../wallpaper/fallback.jpg}";
+        }
+      ];
+      myHyprland.autostart = [
+        "sleep 1 && swww-daemon"
+        "sleep 2 && ${
+          self.packages.${pkgs.stdenv.hostPlatform.system}.updateWallpaperSwww
+        } --fallback ${../../../wallpaper/fallback.jpg}"
+      ];
     };
 }

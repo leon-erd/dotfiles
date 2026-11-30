@@ -18,7 +18,7 @@
       };
 
       wayland.windowManager.hyprland.settings = {
-        monitor = lib.mkForce ", preferred, auto, 1.25";
+        monitor.scale = lib.mkForce 1.25;
       };
 
       services.network-manager-applet.enable = true;

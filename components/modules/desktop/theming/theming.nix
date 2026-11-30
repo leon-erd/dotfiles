@@ -61,9 +61,25 @@
 
       wayland.windowManager.hyprland.settings = {
         env = [
-          "XCURSOR_THEME, breeze_cursors"
-          "XCURSOR_SIZE, 24"
-          "QT_STYLE_OVERRIDE, kvantum" # *) set QT_STYLE_OVERRIDE for hyprland only
+          {
+            _args = [
+              "XCURSOR_THEME"
+              "breeze_cursors"
+            ];
+          }
+          {
+            _args = [
+              "XCURSOR_SIZE"
+              "24"
+            ];
+          }
+          # *) set QT_STYLE_OVERRIDE for hyprland only
+          {
+            _args = [
+              "QT_STYLE_OVERRIDE"
+              "kvantum"
+            ];
+          }
         ];
       };
     };

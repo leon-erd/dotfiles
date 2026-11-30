@@ -2,87 +2,182 @@
 
 {
   flake.modules.homeManager.hyprlandBindings =
-    { ... }:
+    { lib, ... }:
 
+    let
+      directions = [
+        "left"
+        "right"
+        "up"
+        "down"
+      ];
+    in
     {
-      wayland.windowManager.hyprland.settings = {
-        "$mainMod" = "SUPER";
+      myHyprland.binds = [
+        # GENERAL
+        {
+          key = "ALT + F4";
+          dsp = "window.close";
+        }
+        {
+          key = "SUPER + F";
+          dsp = "window.float";
+        }
+        {
+          key = "SUPER + G";
+          dsp = "group.toggle";
+        }
+        {
+          key = "SUPER + M";
+          dsp = "window.fullscreen";
+        }
+        {
+          key = "SUPER + E";
+          dsp = "exec_cmd";
+          arg = "dolphin";
+        }
+        {
+          key = "CTRL + ALT + T";
+          dsp = "exec_cmd";
+          arg = "wezterm";
+        }
 
-        bind = [
-          # GENERAL
-          "ALT, F4 , killactive,"
-          "$mainMod, F, togglefloating,"
-          "$mainMod, G, togglegroup"
-          "$mainMod, M, fullscreen,"
-          "$mainMod, E, exec, dolphin"
-          "CTRL + ALT, T, exec, wezterm"
+        # SPECIAL KEYS
+        {
+          key = "XF86Calculator";
+          dsp = "exec_cmd";
+          arg = "qalculate-qt";
+        }
 
-          # SPECIAL KEYS
-          ", XF86Calculator , exec, qalculate-qt"
+        # WINDOWS
+        {
+          key = "SUPER + RETURN";
+          dsp = "layout";
+          arg = "swapwithmaster";
+        }
+        {
+          key = "SUPER + SHIFT + RETURN";
+          dsp = "layout";
+          arg = "addmaster";
+        }
+        {
+          key = "SUPER + SHIFT + CTRL + RETURN";
+          dsp = "layout";
+          arg = "removemaster";
+        }
+        {
+          key = "ALT + Tab";
+          dsp = "layout";
+          arg = "cyclenext";
+        }
+        {
+          key = "ALT + CTRL + Tab";
+          dsp = "group.next";
+        }
+        # Move/resize windows with mainMod + LMB/RMB and dragging
+        {
+          key = "SUPER + mouse:272";
+          dsp = "window.drag";
+          flags.mouse = true;
+        }
+        {
+          key = "SUPER + mouse:273";
+          dsp = "window.resize";
+          flags.mouse = true;
+        }
+        {
+          key = "SUPER + left";
+          dsp = "window.resize";
+          arg = {
+            x = -30;
+            y = 0;
+            relative = true;
+          };
+          flags.repeating = true;
+        }
+        {
+          key = "SUPER + right";
+          dsp = "window.resize";
+          arg = {
+            x = 30;
+            y = 0;
+            relative = true;
+          };
+          flags.repeating = true;
+        }
+        {
+          key = "SUPER + up";
+          dsp = "window.resize";
+          arg = {
+            x = 0;
+            y = -30;
+            relative = true;
+          };
+          flags.repeating = true;
+        }
+        {
+          key = "SUPER + down";
+          dsp = "window.resize";
+          arg = {
+            x = 0;
+            y = 30;
+            relative = true;
+          };
+          flags.repeating = true;
+        }
 
-          # WINDOWS
-          "$mainMod + SHIFT, left, movewindoworgroup, l"
-          "$mainMod + SHIFT, right, movewindoworgroup, r"
-          "$mainMod + SHIFT, up, movewindoworgroup, u"
-          "$mainMod + SHIFT, down, movewindoworgroup, d"
-          "$mainMod + CTRL, left, movecurrentworkspacetomonitor, l"
-          "$mainMod + CTRL, right, movecurrentworkspacetomonitor, r"
-          "$mainMod + CTRL, up, movecurrentworkspacetomonitor, u"
-          "$mainMod + CTRL, down, movecurrentworkspacetomonitor, d"
-          "$mainMod, RETURN, layoutmsg, swapwithmaster"
-          "$mainMod + SHIFT, RETURN, layoutmsg, addmaster"
-          "$mainMod + SHIFT + CTRL, RETURN, layoutmsg, removemaster"
-          "ALT, Tab, layoutmsg, cyclenext"
-          "ALT + CTRL, Tab, changegroupactive"
+        # WORKSPACES
+        {
+          key = "SUPER + Tab";
+          dsp = "focus";
+          arg.workspace = "previous_per_monitor";
+        }
+        # Scroll through existing workspaces with mainMod + scroll
+        {
+          key = "SUPER + mouse_down";
+          dsp = "focus";
+          arg.workspace = "e+1";
+        }
+        {
+          key = "SUPER + mouse_up";
+          dsp = "focus";
+          arg.workspace = "e-1";
+        }
+      ]
+      # Move windows/groups and the current workspace in a direction
+      ++ lib.concatMap (direction: [
+        {
+          key = "SUPER + SHIFT + ${direction}";
+          dsp = "window.move";
+          arg = {
+            inherit direction;
+            group_aware = true;
+          };
+        }
+        {
+          key = "SUPER + CTRL + ${direction}";
+          dsp = "workspace.move";
+          arg.monitor = direction;
+        }
+      ]) directions
+      # Switch workspaces with mainMod + [0-9], move the active window silently with mainMod + SHIFT + [0-9]
+      ++ lib.concatMap (workspace: [
+        {
+          key = "SUPER + ${toString (lib.mod workspace 10)}";
+          dsp = "focus";
+          arg = { inherit workspace; };
+        }
+        {
+          key = "SUPER + SHIFT + ${toString (lib.mod workspace 10)}";
+          dsp = "window.move";
+          arg = {
+            inherit workspace;
+            follow = false;
+          };
+        }
+      ]) (lib.range 1 10);
 
-          # WORKSPACES
-          # Switch workspaces with mainMod + [0-9]
-          "$mainMod, 1, workspace, 1"
-          "$mainMod, 2, workspace, 2"
-          "$mainMod, 3, workspace, 3"
-          "$mainMod, 4, workspace, 4"
-          "$mainMod, 5, workspace, 5"
-          "$mainMod, 6, workspace, 6"
-          "$mainMod, 7, workspace, 7"
-          "$mainMod, 8, workspace, 8"
-          "$mainMod, 9, workspace, 9"
-          "$mainMod, 0, workspace, 10"
-          "$mainMod, Tab, workspace, previous_per_monitor"
-
-          # Move active window to a workspace with mainMod + SHIFT + [0-9]
-          "$mainMod SHIFT, 1, movetoworkspacesilent, 1"
-          "$mainMod SHIFT, 2, movetoworkspacesilent, 2"
-          "$mainMod SHIFT, 3, movetoworkspacesilent, 3"
-          "$mainMod SHIFT, 4, movetoworkspacesilent, 4"
-          "$mainMod SHIFT, 5, movetoworkspacesilent, 5"
-          "$mainMod SHIFT, 6, movetoworkspacesilent, 6"
-          "$mainMod SHIFT, 7, movetoworkspacesilent, 7"
-          "$mainMod SHIFT, 8, movetoworkspacesilent, 8"
-          "$mainMod SHIFT, 9, movetoworkspacesilent, 9"
-          "$mainMod SHIFT, 0, movetoworkspacesilent, 10"
-
-          # Scroll through existing workspaces with mainMod + scroll
-          "$mainMod, mouse_down, workspace, e+1"
-          "$mainMod, mouse_up, workspace, e-1"
-        ];
-
-        binde = [
-          # WINDOWS
-          "$mainMod, left, resizeactive, -30 0"
-          "$mainMod, right, resizeactive, 30 0"
-          "$mainMod, up, resizeactive, 0 -30"
-          "$mainMod, down, resizeactive, 0 30"
-        ];
-
-        bindm = [
-          # WINDOWS
-          # Move/resize windows with mainMod + LMB/RMB and dragging
-          "$mainMod, mouse:272, movewindow"
-          "$mainMod, mouse:273, resizewindow"
-        ];
-
-        # Cycle workspaces with mainMod + Tab
-        binds.allow_workspace_cycles = true;
-      };
+      # Cycle workspaces with mainMod + Tab
+      wayland.windowManager.hyprland.settings.config.binds.allow_workspace_cycles = true;
     };
 }
